@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سعدية وعلاء — سماءٌ من حب</title>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23d9a45b' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===================== الأساس ===================== */
+:root{
+  --night:#0d0a13;
+  --ink:#efe6d8;
+  --ink-dim:#c9bda8;
+  --gold:#d9a45b;
+  --gold-soft:#e7c088;
+  --gold-line:rgba(217,164,91,.4);
+  --crimson:#b23a48;
+  --paper:#f2e7cf;
+  --paper-ink:#453a2f;
+  --ink-alaa:#33506b;   /* حبر علاء الأزرق */
+  --ink-saadia:#9c3f4b; /* حبر سعدية القرمزي */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--night);
+  color:var(--ink);
+  font-family:'IBM Plex Sans Arabic',sans-serif;
+  font-weight:400;
+  line-height:2;
+  overflow-x:hidden;
+  cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M14 2l2.2 9.8L26 14l-9.8 2.2L14 26l-2.2-9.8L2 14l9.8-2.2z' fill='%23e7c088'/></svg>") 14 14, auto;
+}
+button,a,input,textarea,label{cursor:pointer}
+/* إضاءة أفق شفقية خافتة جدًا + حبيبات فيلم تمنح نسيجًا سينمائيًا */
+body::before{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(1100px 520px at 50% -8%, rgba(231,192,136,.055), transparent 65%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+::selection{background:rgba(217,164,91,.35);color:#fff}
+#sky{position:fixed;inset:0;z-index:0;display:block}
+main{position:relative;z-index:2}
+.wrap{max-width:880px;margin-inline:auto;padding-inline:clamp(1.2rem,5vw,2rem)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+svg.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-0.18em}
+
+/* ===================== الهيرو ===================== */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:clamp(3rem,8vh,5rem) 1.2rem 4rem;position:relative;
+}
+.hero-eyebrow{color:var(--gold-soft);font-size:.92rem;font-weight:500;opacity:.9}
+.hero-title{
+  font-family:'Aref Ruqaa',serif;font-weight:700;
+  font-size:clamp(3rem,11vw,6.8rem);line-height:1.5;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;gap:.18em;flex-wrap:wrap;
+  margin-top:.4rem;text-shadow:0 4px 30px rgba(0,0,0,.5);
+}
+.heart-beat{width:.62em;height:.62em;fill:var(--crimson);animation:beat 1.7s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(178,58,72,.45))}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.16)}24%{transform:scale(1)}36%{transform:scale(1.1)}48%{transform:scale(1)}}
+.title-wave{width:190px;height:20px;color:var(--gold-line);margin-top:.2rem}
+.hero-sub{color:var(--ink-dim);font-size:clamp(1rem,2.6vw,1.2rem);margin-top:1.2rem;font-weight:300}
+.hero-hint{
+  display:inline-flex;align-items:center;gap:.55rem;margin-top:1.6rem;
+  color:var(--gold-soft);font-size:.9rem;border:1px dashed rgba(217,164,91,.35);
+  padding:.45rem 1.1rem;border-radius:999px;background:rgba(217,164,91,.05);
+}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center;margin-top:2.2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;border:none;border-radius:999px;
+  font-family:inherit;font-size:1rem;font-weight:600;padding:.8rem 1.7rem;
+  transition:transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.btn-primary{background:var(--gold);color:#1d150c;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--gold-soft);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--gold-line)}
+.btn-ghost:hover{transform:translateY(-3px);background:rgba(217,164,91,.12)}
+.btn-sm{padding:.45rem 1.1rem;font-size:.88rem}
+.star-badge{
+  margin-top:2.8rem;display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.85rem;color:var(--ink-dim);border-top:1px solid rgba(217,164,91,.2);
+  padding-top:1rem;
+}
+.star-badge b{color:var(--gold-soft);font-size:1.05rem;transition:transform .2s}
+.star-badge b.pulse{transform:scale(1.5)}
+
+/* ===================== الفصول ===================== */
+.chapter{padding-block:clamp(4rem,11vh,7.5rem);position:relative}
+.chapter-num{
+  position:absolute;top:-.5rem;inset-inline-end:-.8rem;z-index:-1;
+  font-family:'Aref Ruqaa',serif;font-weight:700;line-height:1;
+  font-size:clamp(5.5rem,13vw,9.5rem);color:rgba(217,164,91,.07);
+  user-select:none;pointer-events:none;
+}
+.kicker{color:var(--gold-soft);font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:.8rem}
+.kicker::before,.kicker::after{content:'';width:26px;height:1px;background:var(--gold-line)}
+.chapter h2{
+  font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--ink);
+  font-size:clamp(1.9rem,4.6vw,2.9rem);margin-top:.2rem;line-height:1.7;
+}
+.chapter h2::after{content:'';display:block;width:52px;height:2px;background:var(--gold);margin-top:.5rem;border-radius:2px}
+.chapter .lede{color:var(--ink-dim);font-weight:300;font-size:.98rem;margin-top:.7rem;max-width:56ch}
+.center{text-align:center}
+.center .lede{margin-inline:auto}
+.center .kicker{justify-content:center}
+.center h2::after{margin-inline:auto}
+
+/* ===================== الرسالة ===================== */
+.letter{
+  max-width:640px;margin:2.6rem auto 0;background:var(--paper);color:var(--paper-ink);
+  border-radius:8px;padding:clamp(1.8rem,5vw,3rem);position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,.5), 0 2px 0 rgba(255,255,255,.06) inset;
+}
+.letter::before{ /* إطار داخلي رفيع كدفتر فاخر */
+  content:'';position:absolute;inset:10px;border:1px solid rgba(69,58,47,.22);
+  border-radius:5px;pointer-events:none;
+}
+.hand{font-family:'Amiri',serif}
+#typeText{font-size:clamp(1.15rem,3vw,1.4rem);line-height:2.3;white-space:pre-wrap;min-height:14em}
+.type-caret{display:inline-block;width:2px;height:1.05em;background:#8a6d3b;vertical-align:-0.15em;margin-inline-start:2px;animation:blink .85s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sign{
+  margin-top:1.6rem;text-align:left;font-size:1.1rem;color:var(--ink-alaa);
+  opacity:0;transform:translateY(8px);transition:opacity 1.2s ease,transform 1.2s ease;
+}
+.sign.show{opacity:1;transform:none}
+
+/* ===================== العدّاد ===================== */
+.counter{display:flex;align-items:baseline;justify-content:center;gap:clamp(1rem,4vw,2.4rem);flex-wrap:wrap;margin-top:2.6rem}
+.c-num{
+  font-weight:600;font-variant-numeric:tabular-nums;color:var(--gold-soft);
+  font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.25;letter-spacing:.02em;
+  text-shadow:0 3px 24px rgba(0,0,0,.4);
+}
+.c-label{display:block;color:var(--ink-dim);font-size:.9rem;font-weight:300;text-align:center}
+.c-sep{color:var(--gold-line);font-size:2rem;font-weight:300;align-self:center}
+.since-line{margin-top:1.6rem;color:var(--ink-dim);font-size:.92rem}
+.since-line b{color:var(--gold-soft);font-weight:500}
+.date-edit{
+  margin-top:1.4rem;display:flex;gap:.7rem;justify-content:center;align-items:center;flex-wrap:wrap;
+  background:rgba(217,164,91,.06);border:1px solid rgba(217,164,91,.25);border-radius:14px;
+  padding:1rem 1.2rem;max-width:460px;margin-inline:auto;
+}
+.date-edit input[type=date]{
+  background:rgba(13,10,19,.7);border:1px solid var(--gold-line);color:var(--ink);
+  border-radius:8px;padding:.5rem .8rem;font-family:inherit;font-size:.95rem;color-scheme:dark;
+}
+.link-btn{background:none;border:none;color:var(--gold-soft);font-family:inherit;font-size:.9rem;display:inline-flex;align-items:center;gap:.45rem;border-bottom:1px dashed rgba(217,164,91,.4);padding-bottom:2px;transition:color .2s}
+.link-btn:hover{color:var(--gold)}
+
+/* ===================== ورقيات الأسباب ===================== */
+.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6rem;margin-top:3rem;padding-top:1.4rem}
+.note{
+  width:var(--w,250px);background:var(--paper);color:var(--paper-ink);
+  padding:1.4rem 1.2rem 1.1rem;border-radius:5px;position:relative;
+  font-family:'Amiri',serif;font-size:1.16rem;line-height:1.95;
+  transform:rotate(var(--r,0deg));
+  box-shadow:0 12px 28px rgba(0,0,0,.42);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.note::before{ /* شريط لاصق */
+  content:'';position:absolute;top:-12px;left:50%;width:72px;height:24px;
+  transform:translateX(-50%) rotate(-2deg);background:rgba(255,248,229,.55);
+  box-shadow:0 2px 5px rgba(0,0,0,.2);border-inline:1px dashed rgba(0,0,0,.07);
+}
+.note:hover{transform:rotate(calc(var(--r,0deg)*.35)) translateY(-7px) scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.note .sig{display:block;margin-top:.7rem;font-size:1rem;font-weight:700;text-align:left}
+.sig.alaa{color:var(--ink-alaa)}
+.sig.saadia{color:var(--ink-saadia)}
+.note.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{0%{transform:rotate(var(--r)) scale(.6);opacity:0}100%{transform:rotate(var(--r)) scale(1);opacity:1}}
+.stamp{
+  position:absolute;bottom:6px;inset-inline-start:8px;width:46px;height:46px;
+  color:#a3353f;mix-blend-mode:multiply;
+  animation:stampIn .4s cubic-bezier(.2,1.6,.4,1);
+}
+.stamp.no-anim{animation:none}
+@keyframes stampIn{0%{transform:scale(2.2) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.note-editor{
+  margin:2.4rem auto 0;max-width:560px;background:rgba(217,164,91,.06);
+  border:1px solid rgba(217,164,91,.3);border-radius:16px;padding:1.4rem;
+  display:flex;flex-direction:column;gap:.9rem;
+}
+.note-editor textarea{
+  background:rgba(13,10,19,.65);border:1px solid var(--gold-line);border-radius:10px;
+  color:var(--ink);font-family:'Amiri',serif;font-size:1.1rem;line-height:1.9;
+  padding:.8rem 1rem;resize:vertical;min-height:90px;width:100%;
+}
+.sig-chips{display:flex;gap:.6rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--gold-line);background:transparent;color:var(--ink);
+  border-radius:999px;padding:.35rem 1.1rem;font-family:inherit;font-size:.92rem;transition:all .2s;
+}
+.chip.on{background:var(--gold);color:#1d150c;border-color:var(--gold);font-weight:600}
+.editor-actions{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap}
+
+/* ===================== الخط الزمني ===================== */
+.timeline{list-style:none;max-width:640px;margin:3rem auto 0;position:relative;padding-inline-start:2.4rem}
+.timeline::before{content:'';position:absolute;inset-block:6px;inset-inline-start:6px;width:1px;background:linear-gradient(to bottom, transparent, var(--gold-line) 8%, var(--gold-line) 92%, transparent)}
+.tl-item{position:relative;padding-block:1.5rem;padding-inline-end:.5rem}
+.tl-item::before{ /* نقطة المحطة */
+  content:'';position:absolute;inset-inline-start:-2.4rem;top:2rem;width:13px;height:13px;border-radius:50%;
+  transform:translateX(50%);border:1.5px solid var(--gold-line);background:var(--night);
+  transition:background .7s ease .2s, box-shadow .7s ease .2s, border-color .7s ease .2s;
+}
+.tl-item.in::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(217,164,91,.12)}
+.tl-tag{font-size:.8rem;color:var(--gold-soft);border:1px solid rgba(217,164,91,.3);border-radius:999px;padding:.1rem .8rem;display:inline-block}
+.tl-item h3{font-family:'Aref Ruqaa',serif;font-size:1.45rem;color:var(--ink);margin-top:.5rem;line-height:1.8}
+.tl-item p{color:var(--ink-dim);font-weight:300;font-size:.98rem;max-width:52ch}
+
+/* ===================== الخاتمة ===================== */
+.finale{text-align:center;padding-block:clamp(5rem,14vh,9rem)}
+.quote{font-family:'Amiri',serif;font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:2.1;color:var(--ink);max-width:22ch;margin-inline:auto}
+.q-sign{color:var(--gold-soft);font-size:.95rem;margin-top:.5rem;font-family:'IBM Plex Sans Arabic',sans-serif}
+.finale .q-sep{margin:2.2rem auto;display:block;color:var(--crimson);opacity:.85;animation:beat 1.7s ease-in-out infinite}
+.finale .btn{margin-top:3rem}
+.finale-tip{color:var(--ink-dim);font-size:.88rem;font-weight:300;margin-top:1.2rem}
+
+/* ===================== التذييل والتنبيه ===================== */
+footer{position:relative;z-index:2;text-align:center;padding:2.5rem 1.2rem 3.5rem;border-top:1px solid rgba(217,164,91,.15)}
+footer p{color:var(--ink-dim);font-size:.88rem;font-weight:300;max-width:60ch;margin-inline:auto}
+footer .foot-heart{color:var(--crimson);width:.95em;height:.95em}
+#toast{
+  position:fixed;bottom:1.6rem;left:50%;transform:translate(-50%,20px);z-index:70;
+  background:#1a1420;border:1px solid var(--gold-line);color:var(--ink);
+  padding:.7rem 1.4rem;border-radius:999px;font-size:.92rem;display:flex;align-items:center;gap:.6rem;
+  opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;box-shadow:0 12px 34px rgba(0,0,0,.5);
+  max-width:90vw;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast .ic{color:var(--gold-soft)}
+
+/* ===================== الظهور بالتمرير ===================== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s !important;transition-duration:.01s !important}
+  html{scroll-behavior:auto}
+}
+@media (max-width:560px){
+  .c-sep{display:none}
+  .counter{flex-direction:column;align-items:center;gap:.4rem}
+  #typeText{min-height:16em}
+}
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+  <!-- ============ الهيرو ============ -->
+  <header class="hero" id="top">
+    <p class="hero-eyebrow">سِجِلٌّ صغيرٌ في السماء، مكتوبٌ باسمِ</p>
+    <h1 class="hero-title">
+      <span>سعدية</span>
+      <svg class="heart-beat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span>علاء</span>
+    </h1>
+    <svg class="title-wave" viewBox="0 0 190 20" fill="none" aria-hidden="true">
+      <path d="M4 12 C 20 2, 32 20, 48 10 S 80 4, 95 12 S 125 20, 142 8 S 172 6, 186 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <p class="hero-sub">لأنّ بعضَ الحكاياتِ تستحقُّ سماءً خاصَّةً بها… هذه سماؤكما.</p>
+    <div class="hero-hint">
+      <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.7 6 6 1.7-6 1.7-1.7 6-1.7-6-6-1.7 6-1.7z"/></svg>
+      انقرا أو المِسا أيَّ مكانٍ في الليل، تُزرَع نجمتانِ باسمَيكما
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="startBtn">
+        اقرآ الحكاية
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+      </button>
+      <button class="btn btn-ghost" id="musicBtn" aria-pressed="false">
+        <svg class="ic" id="iconMusic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <svg class="ic" id="iconPause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none" aria-hidden="true"><path d="M9 6v12"/><path d="M15 6v12"/></svg>
+        <span id="musicLabel">شغّلا الصندوقَ الموسيقي</span>
+      </button>
+    </div>
+    <div class="star-badge">
+      <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.7 6 6 1.7-6 1.7-1.7 6-1.7-6-6-1.7 6-1.7z"/></svg>
+      نجومُكما المزروعة في هذه السماء: <b id="starCount">0</b>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- ============ الفصل الأول: الرسالة ============ -->
+    <section class="chapter" id="letter">
+      <span class="chapter-num" aria-hidden="true">١</span>
+      <p class="kicker">الفصلُ الأول</p>
+      <h2>الرسالة</h2>
+      <p class="lede">كُتِبت في ليلةٍ هادئة، وتُكتَب الآن من جديدٍ أمامَ عينيكما، حرفًا فحرف.</p>
+      <article class="letter paper reveal">
+        <p id="typeText" class="hand"></p><span class="type-caret" id="typeCaret" aria-hidden="true"></span>
+        <p class="sign hand" id="typeSign">— علاء، في ليلةٍ لا تُشبهُ غيرَها</p>
+      </article>
+    </section>
+
+    <!-- ============ الفصل الثاني: العدّاد ============ -->
+    <section class="chapter center" id="counter">
+      <span class="chapter-num" aria-hidden="true">٢</span>
+      <p class="kicker">الفصلُ الثاني</p>
+      <h2>منذ اليومِ الأول</h2>
+      <p class="lede">وكلُّ ثانيةٍ تُضافُ إلى حسابِكما الكبير، ولا يُفلسُ هذا الحسابُ أبدًا.</p>
+      <div class="counter reveal" role="timer" aria-label="عدّاد الوقت منذ يوم البداية">
+        <div><span class="c-num" id="cDays">0</span><span class="c-label">يومًا</span></div>
+        <span class="c-sep" aria-hidden="true">·</span>
+        <div><span class="c-num" id="cTime">00:00:00</span><span class="c-label">ساعةً ودقيقةً وثانيةً</span></div>
+      </div>
+      <p class="since-line">أي منذ يومِ <b id="sinceText">—</b>، اليومَ الذي بدأت فيه الحكاية.</p>
+      <button class="link-btn" id="editDateBtn" style="margin-top:.6rem">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        غيّرا يومَ البداية
+      </button>
+      <div class="date-edit" id="dateEdit" hidden>
+        <input type="date" id="sinceInput" aria-label="يوم البداية">
+        <button class="btn btn-primary btn-sm" id="saveDateBtn">حفِظا</button>
+        <button class="btn btn-ghost btn-sm" id="cancelDateBtn">إلغاء</button>
+      </div>
+    </section>
+
+    <!-- ============ الفصل الثالث: الأسباب ============ -->
+    <section class="chapter center" id="reasons">
+      <span class="chapter-num" aria-hidden="true">٣</span>
+      <p class="kicker">الفصلُ الثالث</p>
+      <h2>أسبابٌ صغيرة، مكتوبةٌ بخطِّ اليد</h2>
+      <p class="lede">انقرا على أيِّ ورقةٍ لتختموا عليها قلبًا… وأضيفا ما تشاءان من أوراقٍ جديدة.</p>
+
+      <div class="notes" id="notes">
+        <div class="note" data-id="n1" style="--r:-1.6deg;--w:250px"><span>لأنكِ تجعلين أيَّ يومٍ عاديٍّ احتفالًا صغيرًا لا يُنسى.</span><span class="sig alaa">— علاء</span></div>
+        <div class="note" data-id="n2" style="--r:1.4deg;--w:230px"><span>لأنك تسمع ما لا أقوله، وتفهم ما أُعيانُه.</span><span class="sig saadia">— سعدية</span></div>
+        <div class="note" data-id="n3" style="--r:-0.8deg;--w:280px"><span>لأن ضحكتكِ تُصحِّحُ أخطاء اليومِ كلَّها في لحظةٍ واحدة.</span><span class="sig alaa">— علاء</span></div>
+        <div class="note" data-id="n4" style="--r:1.8deg;--w:225px"><span>لأنك تحفظُ قهوتي قبلَ أن أطلبَها.</span><span class="sig saadia">— سعدية</span></div>
+        <div class="note" data-id="n5" style="--r:-1.2deg;--w:265px"><span>لأنكِ وطني الثاني، ومطري حين يُصيبُ النسيانُ غيرَك.</span><span class="sig alaa">— علاء</span></div>
+        <div class="note" data-id="n6" style="--r:0.9deg;--w:240px"><span>لأنك تدافعُ عن أحلامي أكثرَ مما أدفاعُ عنها أحيانًا.</span><span class="sig saadia">— سعدية</span></div>
+        <div class="note" data-id="n7" style="--r:-1.9deg;--w:230px"><span>لأنكِ نصفُ أغنيتي المفضَّلة.</span><span class="sig alaa">— علاء</span></div>
+      </div>
+
+      <button class="btn btn-ghost" id="addNoteBtn" style="margin-top:2.2rem">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        أضيفا سببًا آخر
+      </button>
+
+      <div class="note-editor" id="noteEditor" hidden>
+        <textarea id="noteText" placeholder="اكتبا سببًا صغيرًا… بخطِّ القلب." aria-label="نص السبب الجديد"></textarea>
+        <div class="sig-chips" role="group" aria-label="التوقيع">
+          <button class="chip on" data-sig="saadia">— سعدية</button>
+          <button class="chip" data-sig="alaa">— علاء</button>
+        </div>
+        <div class="editor-actions">
+          <button class="btn btn-ghost btn-sm" id="cancelNoteBtn">إلغاء</button>
+          <button class="btn btn-primary btn-sm" id="confirmNoteBtn">أثبِتاها على اللوح</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الفصل الرابع: اللحظات ============ -->
+    <section class="chapter" id="moments">
+      <span class="chapter-num" aria-hidden="true">٤</span>
+      <p class="kicker">الفصلُ الرابع</p>
+      <h2>اللحظاتُ الكُبرى</h2>
+      <p class="lede">أربعُ محطاتٍ حفرناها في الضوء، لا يُمحى ولا يُنسى واحدٌ منها.</p>
+      <ol class="timeline">
+        <li class="tl-item reveal">
+          <span class="tl-tag">لقاء</span>
+          <h3>اللقاءُ الأول</h3>
+          <p>جملةٌ عاديةٌ قالها القدر، وفهمَها القلبانِ قبلَ الألسنة، وصارَ للهواءِ من بعدِها رائحةٌ مختلفة.</p>
+        </li>
+        <li class="tl-item reveal">
+          <span class="tl-tag">كلمة</span>
+          <h3>الرسالةُ الأولى</h3>
+          <p>كلماتٌ طويلةٌ كُتِبت ثم مُحيت مرارًا، فكُتِب أخيرًا أبسطُها وأصدقُها: أهلًا بك.</p>
+        </li>
+        <li class="tl-item reveal">
+          <span class="tl-tag">عهد</span>
+          <h3>الوعد</h3>
+          <p>وعدٌ صغيرٌ قيل بصوتٍ منخفضٍ لا يسمعُهُ أحدٌ، وفُهِم بكلِّ وضوح، وتُرجِم إلى سنين.</p>
+        </li>
+        <li class="tl-item reveal">
+          <span class="tl-tag">أبد</span>
+          <h3>هذه السماء</h3>
+          <p>صفحةٌ صغيرة علَّقنا فيها حكايتَنا بينَ نجمين، لتعيشَ فوقَ الليلِ دائمًا، وتزدادُ نجومًا كلَّما نقرا.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ الخاتمة ============ -->
+    <section class="chapter finale" id="finale">
+      <p class="quote reveal">مهما امتدَّت السماء، تبقينَ أنتِ أقربَ نجم.</p>
+      <p class="q-sign reveal" style="--d:.15s">— علاء</p>
+      <svg class="q-sep" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <p class="quote reveal" style="--d:.25s">ومهما طالَ الليل، تكونَ أنتَ أوّلَ صباح.</p>
+      <p class="q-sign reveal" style="--d:.4s">— سعدية</p>
+      <div class="reveal" style="--d:.5s">
+        <button class="btn btn-primary" id="meteorBtn">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 13.5 10.5"/><path d="M4.5 15.5l2 2"/><path d="M8.5 13.5l1.5 1.5"/><path d="M18.5 3l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8z" fill="currentColor" stroke="none"/></svg>
+          أطلِقا الشُهُب فوقَ سمائكما
+        </button>
+        <p class="finale-tip">وبعدُ… انقرا السماءَ مرارًا؛ فالنجومُ تحبُّ الزيادة.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>صُنِعت هذه السماءُ بحبٍّ واحدٍ، لشخصينِ اثنين — سعدية وعلاء
+      <svg class="ic foot-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>.
+    </p>
+    <p style="margin-top:.5rem;font-size:.8rem;opacity:.75">كلُّ نجمٍ تزرعانه وكلُّ ورقةٍ تضيفانها تُحفَظ في متصفحكما وحده؛ فلا أحدَ غيرَكما يرى هذه السماء.</p>
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite">
+  <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.7 6 6 1.7-6 1.7-1.7 6-1.7-6-6-1.7 6-1.7z"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+/* ============================================================
+   سماءُ سعدية وعلاء — كلُّ ما هنا يُحفَظ محليًّا في المتصفح
+   ============================================================ */
+(function(){
+'use strict';
+const $  = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- تنبيه لطيف بدل أي نوافذ منبثقة ---------- */
+let toastTimer = null;
+function toast(msg){
+  $('#toastText').textContent = msg;
+  const t = $('#toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ============================================================
+   ١) السماء: كانفاس واحد ثابت خلف الصفحة كلها
+   ============================================================ */
+const cvs = $('#sky'), ctx = cvs.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+let stars = [], planted = [], ripples = [], meteors = [], hearts = [], sparks = [];
+let mx = 0, my = 0, px = 0, py = 0; // البارالاكس
+
+function resize(){
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cvs.width = W * dpr; cvs.height = H * dpr;
+  cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  makeStars();
+}
+function makeStars(){
+  const n = Math.min(170, Math.round(W * H / 8500));
+  stars = [];
+  for (let i = 0; i < n; i++){
+    stars.push({
+      x: Math.random(), y: Math.random(),            // نسب ٠..١ لتبقى صحيحة عند تغيير الحجم
+      r: 0.4 + Math.random() * 1.2,
+      gold: Math.random() < 0.16,
+      depth: 0.3 + Math.random() * 0.7,
+      tw: 0.4 + Math.random() * 1.6,                 // سرعة الوميض
+      ph: Math.random() * Math.PI * 2,
+      big: i % 23 === 0                              // نجوم "شارات" بأشعة
+    });
+  }
+}
+addEventListener('resize', resize);
+
+/* قلبٌ مرسومٌ بمنحنيات بيزيه — للقلوب المتطايرة */
+function heartPath(c, x, y, s){
+  c.moveTo(x, y + s*0.35);
+  c.bezierCurveTo(x, y, x - s, y - s*0.35, x - s, y + s*0.25);
+  c.bezierCurveTo(x - s, y + s*0.75, x - s*0.5, y + s*0.95, x, y + s*1.2);
+  c.bezierCurveTo(x + s*0.5, y + s*0.95, x + s, y + s*0.75, x + s, y + s*0.25);
+  c.bezierCurveTo(x + s, y - s*0.35, x, y, x, y + s*0.35);
+}
+
+let lastT = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  const t = now / 1000;
+  ctx.clearRect(0, 0, W, H);
+
+  /* انزلاق بارالاكس ناعم */
+  px += (mx - px) * 0.04;
+  py += (my - py) * 0.04;
+
+  /* النجوم المزروعة (هالة ذهبية نابضة) */
+  for (const s of planted){
+    const x = s.x * W + px * 8, y = s.y * H + py * 8;
+    const pulse = 1 + Math.sin(t * 1.4 + s.ph) * 0.18;
+    const R = 9 * pulse;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+    g.addColorStop(0, 'rgba(231,192,136,.5)');
+    g.addColorStop(1, 'rgba(231,192,136,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(238,215,170,.95)';
+    ctx.beginPath(); ctx.arc(x, y, 1.7, 0, 7); ctx.fill();
+  }
+
+  /* النجوم الأساسية */
+  for (const s of stars){
+    const x = s.x * W + px * 16 * s.depth;
+    const y = s.y * H + py * 16 * s.depth;
+    const a = (RM ? .7 : .45 + .4 * Math.sin(t * s.tw + s.ph)) * (0.35 + s.depth * .65);
+    ctx.fillStyle = s.gold ? `rgba(224,178,106,${a})` : `rgba(240,231,216,${a * .85})`;
+    ctx.beginPath(); ctx.arc(x, y, s.r, 0, 7); ctx.fill();
+    if (s.big){ /* أشعة متصالبة للنجوم الكبيرة */
+      ctx.strokeStyle = s.gold ? `rgba(224,178,106,${a * .5})` : `rgba(240,231,216,${a * .4})`;
+      ctx.lineWidth = .7;
+      const L = s.r * 5.5;
+      ctx.beginPath();
+      ctx.moveTo(x - L, y); ctx.lineTo(x + L, y);
+      ctx.moveTo(x, y - L); ctx.lineTo(x, y + L);
+      ctx.stroke();
+    }
+  }
+
+  /* موجات زرع النجوم */
+  for (let i = ripples.length - 1; i >= 0; i--){
+    const r = ripples[i];
+    r.r += 90 * dt; r.a -= 1.6 * dt;
+    if (r.a <= 0){ ripples.splice(i, 1); continue; }
+    ctx.strokeStyle = `rgba(231,192,136,${r.a})`;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 7); ctx.stroke();
+  }
+
+  /* الشُهُب */
+  for (let i = meteors.length - 1; i >= 0; i--){
+    const m = meteors[i];
+    m.x += m.vx * dt; m.y += m.vy * dt;
+    if (m.x < -180 || m.y > H + 180){ meteors.splice(i, 1); continue; }
+    const tx = m.x - m.nx * m.len, ty = m.y - m.ny * m.len;
+    const g = ctx.createLinearGradient(tx, ty, m.x, m.y);
+    g.addColorStop(0, 'rgba(231,192,136,0)');
+    g.addColorStop(1, `rgba(244,224,180,${m.a})`);
+    ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(m.x, m.y); ctx.stroke();
+    ctx.fillStyle = `rgba(255,242,214,${m.a})`;
+    ctx.beginPath(); ctx.arc(m.x, m.y, 1.9, 0, 7); ctx.fill();
+  }
+
+  /* القلوب المتطايرة */
+  for (let i = hearts.length - 1; i >= 0; i--){
+    const h = hearts[i];
+    h.life -= dt;
+    if (h.life <= 0 || h.y < -40){ hearts.splice(i, 1); continue; }
+    h.y += h.vy * dt;
+    h.x += Math.sin(t * 2 + h.ph) * 18 * dt;
+    const a = Math.min(1, h.life / 2) * .8;
+    ctx.fillStyle = h.gold ? `rgba(217,164,91,${a})` : `rgba(178,58,72,${a})`;
+    ctx.beginPath(); heartPath(ctx, h.x, h.y, h.s); ctx.fill();
+  }
+
+  /* شرارات الماوس */
+  for (let i = sparks.length - 1; i >= 0; i--){
+    const s = sparks[i];
+    s.life -= dt;
+    if (s.life <= 0){ sparks.splice(i, 1); continue; }
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    ctx.fillStyle = `rgba(231,192,136,${s.life * 1.6})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r * s.life * 1.8, 0, 7); ctx.fill();
+  }
+
+  requestAnimationFrame(frame);
+}
+
+addEventListener('mousemove', e => {
+  mx = (e.clientX / W - .5) * 2;
+  my = (e.clientY / H - .5) * 2;
+  if (!RM && Math.random() < .4){ /* شرارة صغيرة خلف المؤشر */
+    sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random()-.5)*26, vy: 14+Math.random()*22, r: 1+Math.random(), life: .55 });
+    if (sparks.length > 60) sparks.shift();
+  }
+});
+resize();
+requestAnimationFrame(frame);
+
+/* ============================================================
+   ٢) زرع النجوم بالنقر — تُحفظ باسم سعدية وعلاء
+   ============================================================ */
+const starCountEl = $('#starCount');
+let plantedStars = store.get('sd_ala_stars', []);
+let firstPlantInSession = true;
+planted.forEach(s => planted.push({...s, ph: Math.random() * 6}));
+function refreshStarCount(animate){
+  starCountEl.textContent = plantedStars.length;
+  if (animate){
+    starCountEl.classList.remove('pulse');
+    void starCountEl.offsetWidth;
+    starCountEl.classList.add('pulse');
+  }
+}
+refreshStarCount(false);
+
+document.addEventListener('click', e => {
+  /* لا نزرع نجمًا فوق العناصر التفاعلية أو الورق أو الرسالة */
+  if (e.target.closest('button, a, input, textarea, select, label, .note, .note-editor, .letter, .timeline')) return;
+  const s = { x: e.clientX / W, y: e.clientY / H, ph: Math.random() * 6 };
+  plantedStars.push(s); planted.push(s);
+  if (planted.length > 300){ const gone = planted.shift(); plantedStars.shift(); }
+  store.set('sd_ala_stars', plantedStars);
+  ripples.push({ x: e.clientX, y: e.clientY, r: 4, a: .8 });
+  refreshStarCount(true);
+  if (firstPlantInSession){ firstPlantInSession = false; toast('نجمٌ جديدٌ في سمائكما — سُجِّل باسمكما.'); }
+});
+
+/* ============================================================
+   ٣) الشُهُب
+   ============================================================ */
+function fireMeteors(){
+  const n = RM ? 10 : 26;
+  for (let i = 0; i < n; i++){
+    setTimeout(() => {
+      const from = Math.random() < .75 ? 1 : 0; /* غالبًا من جهة اليمين */
+      const ang = Math.PI * (0.62 + Math.random() * 0.26);
+      const speed = 700 + Math.random() * 520;
+      meteors.push({
+        x: from ? W * (0.45 + Math.random() * 0.6) : W * Math.random() * 0.5,
+        y: -20 + Math.random() * H * 0.28,
+        nx: Math.cos(ang), ny: Math.sin(ang),
+        vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+        len: 90 + Math.random() * 80, a: .85
+      });
+    }, i * (RM ? 90 : 130));
+  }
+  const hn = RM ? 5 : 14;
+  for (let i = 0; i < hn; i++){
+    setTimeout(() => {
+      hearts.push({
+        x: W * (0.1 + Math.random() * 0.8), y: H + 20,
+        vy: -(30 + Math.random() * 36), s: 4 + Math.random() * 7,
+        gold: Math.random() < .5, ph: Math.random() * 6, life: 6 + Math.random() * 3
+      });
+    }, 400 + i * 260);
+  }
+  setTimeout(() => toast('سقطت الشُهُب… وواحدٌ منها حَمَلَ اسمَكما.'), 1800);
+}
+ $('#meteorBtn').addEventListener('click', () => { fireMeteors(); toast('انطلقت الشُهُب… انظرَا إلى الأعلى.'); });
+
+/* ============================================================
+   ٤) الظهور بالتمرير
+   ============================================================ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+$$('.reveal, .tl-item').forEach(el => io.observe(el));
+
+/* ============================================================
+   ٥) الرسالة تُكتَب حرفًا فحرفًا
+   ============================================================ */
+const MSG = `يا سعدية،
+ليست سماءُ الليلِ أجملَ ما رأيتُ؛
+بل اللحظةُ التي صارَ فيها ضحكُكِ فلكًا خاصًّا بي.
+منذ ذلك اليومِ وأنا أجمعُ لحظاتِنا
+كما يجمعُ المسافرُ نثرًا من ضوء،
+لأرويَها لمن سألَني عن معنى العمر.
+فكلُّ الطرقِ تؤدّي إليكِ،
+وكلُّ الأناشيدِ تشبهكِ،
+وكلُّ نجمٍ أزرعُهُ هنا يحملُ اسمَكِ.`;
+const typedEl = $('#typeText'), caret = $('#typeCaret'), signEl = $('#typeSign');
+let typed = false;
+function typeIt(){
+  if (typed) return; typed = true;
+  let i = 0;
+  (function tick(){
+    if (i >= MSG.length){
+      caret.style.display = 'none';
+      signEl.classList.add('show');
+      return;
+    }
+    const ch = MSG[i++];
+    typedEl.textContent += ch;
+    let d = 24;
+    if (ch === '\n') d = 330;
+    else if ('،؛'.includes(ch)) d = 170;
+    else if ('.!؟'.includes(ch)) d = 300;
+    setTimeout(tick, d);
+  })();
+}
+const ioType = new IntersectionObserver(en => {
+  if (en[0].isIntersecting){ setTimeout(typeIt, 400); ioType.disconnect(); }
+}, { threshold: .35 });
+ioType.observe($('.letter'));
+
+/* ============================================================
+   ٦) عدّاد "منذ اليوم الأول"
+   ============================================================ */
+const p2 = n => String(n).padStart(2, '0');
+let sinceISO = store.get('sd_ala_since', '2025-02-14');
+const dateFmt = new Intl.DateTimeFormat('ar', { dateStyle: 'long' });
+function sinceDate(){
+  const [y, m, d] = sinceISO.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function renderCounter(){
+  const diff = Math.max(0, Date.now() - sinceDate().getTime());
+  $('#cDays').textContent = Math.floor(diff / 864e5).toLocaleString('en-US');
+  $('#cTime').textContent = `${p2(Math.floor(diff / 36e5) % 24)}:${p2(Math.floor(diff / 6e4) % 60)}:${p2(Math.floor(diff / 1e3) % 60)}`;
+  $('#sinceText').textContent = dateFmt.format(sinceDate());
+}
+renderCounter();
+setInterval(renderCounter, 1000);
+
+const dateEdit = $('#dateEdit'), sinceInput = $('#sinceInput');
+ $('#editDateBtn').addEventListener('click', () => { sinceInput.value = sinceISO; dateEdit.hidden = !dateEdit.hidden; });
+ $('#cancelDateBtn').addEventListener('click', () => dateEdit.hidden = true);
+ $('#saveDateBtn').addEventListener('click', () => {
+  if (!sinceInput.value){ toast('اختارا يومًا أولًا.'); return; }
+  if (new Date(sinceInput.value + 'T00:00:00') > new Date()){ toast('لا يبدأ الحبُّ في المستقبل… بعد!'); return; }
+  sinceISO = sinceInput.value;
+  store.set('sd_ala_since', sinceISO);
+  dateEdit.hidden = true;
+  renderCounter();
+  toast('حُفِظ يومُ البداية — عادَ الحسابُ من جديد.');
+});
+
+/* ============================================================
+   ٧) ورقيات الأسباب: ختمٌ بالقلب + إضافة أوراق جديدة
+   ============================================================ */
+const stamps = new Set(store.get('sd_ala_stamps', []));
+const STAMP_SVG = `<svg class="stamp" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" opacity=".75"/>
+  <circle cx="24" cy="24" r="16.5" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/>
+  <path transform="translate(13 13.2) scale(.92)" fill="currentColor" opacity=".85" d="M11 20.1l-1.32-1.2C5.9 15.56 3 12.9 3 9.68 3 7.02 5.02 5 7.68 5c1.58 0 3.1.73 4.09 1.9C12.76 5.73 14.28 5 15.86 5 18.52 5 20.54 7.02 20.54 9.68c0 3.22-2.9 5.88-6.68 9.24L11 20.1z"/>
+</svg>`;
+function stampNote(el, animate){
+  const id = el.dataset.id;
+  if (!id || el.querySelector('.stamp') || !stamps.has(id) === false){} // لا شيء
+  if (!id || el.querySelector('.stamp')) return;
+  stamps.add(id);
+  el.insertAdjacentHTML('beforeend', STAMP_SVG);
+  if (!animate) el.querySelector('.stamp').classList.add('no-anim');
+  else store.set('sd_ala_stamps', [...stamps]);
+}
+/* ختم ما سبق ختامه */
+$$('.note').forEach(el => { if (stamps.has(el.dataset.id)) stampNote(el, false); });
+ $('#notes').addEventListener('click', e => {
+  const el = e.target.closest('.note');
+  if (!el || el.querySelector('.stamp')) return;
+  stampNote(el, true);
+  store.set('sd_ala_stamps', [...stamps]);
+  toast('خُتِمَ القلبُ على الورقة.');
+});
+
+/* إضافة ورقة جديدة */
+const notesEl = $('#notes'), editor = $('#noteEditor'), noteText = $('#noteText');
+let sig = 'saadia';
+$$('.chip').forEach(c => c.addEventListener('click', () => {
+  $$('.chip').forEach(x => x.classList.remove('on'));
+  c.classList.add('on'); sig = c.dataset.sig;
+}));
+ $('#addNoteBtn').addEventListener('click', () => { editor.hidden = !editor.hidden; if (!editor.hidden) noteText.focus(); });
+ $('#cancelNoteBtn').addEventListener('click', () => editor.hidden = true);
+ $('#confirmNoteBtn').addEventListener('click', () => {
+  const txt = noteText.value.trim();
+  if (!txt){ toast('اكتبا سببًا صغيرًا أولًا.'); noteText.focus(); return; }
+  const obj = { id: 'u' + Date.now(), text: txt, sig };
+  const arr = store.get('sd_ala_notes', []); arr.unshift(obj); store.set('sd_ala_notes', arr);
+  renderNote(obj, true);
+  noteText.value = ''; editor.hidden = true;
+  toast('ثُبِّتَت الورقةُ على اللوح.');
+});
+function renderNote(obj, animate){
+  const div = document.createElement('div');
+  div.className = 'note' + (animate ? ' pop' : '');
+  div.dataset.id = obj.id;
+  div.style.setProperty('--r', ((Math.random() * 3.6) - 1.8).toFixed(2) + 'deg');
+  div.style.setProperty('--w', [210, 250, 285][Math.floor(Math.random() * 3)] + 'px');
+  div.innerHTML = `<span></span><span class="sig ${obj.sig}">— ${obj.sig === 'alaa' ? 'علاء' : 'سعدية'}</span>`;
+  div.querySelector('span').textContent = obj.text;
+  notesEl.prepend(div);
+}
+store.get('sd_ala_notes', []).forEach(n => renderNote(n, false));
+
+/* ============================================================
+   ٨) صندوق الموسيقى — لحنٌ خماسيٌّ حالم يُعزَف محليًّا
+   ============================================================ */
+const BEAT = 0.42;
+const FREQ = { A3:220, E4:329.63, A4:440, E5:659.25, G5:783.99, A5:880, C6:1046.5, D6:1174.66, E6:1318.51 };
+const PHRASES = [
+  { bass: 'A4', notes: [['E5',1],['G5',1],['A5',2],['C6',1],['A5',1],['G5',2]] },
+  { bass: 'E4', notes: [['E5',1],['G5',1],['A5',2],['D6',1],['C6',1],['A5',2]] },
+  { bass: 'A3', notes: [['C6',1],['D6',1],['E6',2],['D6',1],['C6',1],['D6',1],['A5',1]] },
+  { bass: 'A4', notes: [['G5',1],['A5',1],['C6',2],['A5',4]] },
+];
+const TOTAL = PHRASES.length * 8 * BEAT;
+let audioCtx = null, master = null, playing = false, loopTimer = null, nextTime = 0;
+
+function playNote(freq, t, dur, vol){
+  const o = audioCtx.createOscillator(), o2 = audioCtx.createOscillator();
+  const g = audioCtx.createGain(), g2 = audioCtx.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  o2.type = 'sine'; o2.frequency.value = freq * 2; /* وهجٌ علويّ يوحي بصندوق الموسيقى */
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 1.1);
+  g2.gain.setValueAtTime(0.0001, t);
+  g2.gain.exponentialRampToValueAtTime(vol * .25, t + 0.01);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * .6 + .4);
+  o.connect(g); o2.connect(g2); g.connect(master); g2.connect(master);
+  o.start(t); o2.start(t);
+  o.stop(t + dur + 1.2); o2.stop(t + dur * .6 + .5);
+}
+function scheduleLoop(t0){
+  PHRASES.forEach((ph, i) => {
+    const base = t0 + i * 8 * BEAT;
+    playNote(FREQ[ph.bass], base, 2.4, .1);
+    let cur = 0;
+    ph.notes.forEach(([n, b]) => { playNote(FREQ[n], base + cur * BEAT, b * BEAT * .92, .2); cur += b; });
+  });
+}
+function scheduleNext(){
+  scheduleLoop(nextTime);
+  nextTime += TOTAL;
+  loopTimer = setTimeout(scheduleNext, Math.max(50, (nextTime - audioCtx.currentTime - 0.25) * 1000));
+}
+function setMusicUI(on){
+  $('#iconMusic').style.display = on ? 'none' : '';
+  $('#iconPause').style.display = on ? '' : 'none';
+  $('#musicLabel').textContent = on ? 'أسكِتا الصندوقَ' : 'شغّلا الصندوقَ الموسيقي';
+  $('#musicBtn').setAttribute('aria-pressed', on);
+}
+ $('#musicBtn').addEventListener('click', () => {
+  if (playing){
+    clearTimeout(loopTimer);
+    if (audioCtx) audioCtx.close();
+    audioCtx = null; playing = false;
+    setMusicUI(false);
+    toast('أُسكِتَ الصندوق… لكنّ الأغنية ما تزال بينكما.');
+  } else {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    master = audioCtx.createGain(); master.gain.value = .5; master.connect(audioCtx.destination);
+    audioCtx.resume();
+    nextTime = audioCtx.currentTime + .08;
+    scheduleNext();
+    playing = true;
+    setMusicUI(true);
+    toast('يعزفُ الصندوقُ الآن… لحنٌ خاصٌّ بسعدية وعلاء.');
+  }
+});
+
+/* ---------- زر البداية + ترحيب ---------- */
+ $('#startBtn').addEventListener('click', () => $('#letter').scrollIntoView({ behavior: 'smooth' }));
+setTimeout(() => toast('أهلًا بكما في سمائكما الخاصّة.'), 1600);
+})();
+</script>
+</body>
+</html>
